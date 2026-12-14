@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YouTube Transcript Saver</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><span></span></div>
+    <div>
+      <h1>Transcript Saver</h1>
+      <p class="sub">Paste a YouTube link or type a search</p>
+    </div>
+  </header>
+
+  <div class="input-row">
+    <input id="input" type="text" placeholder="https://youtu.be/…  or  search words" autocomplete="off" spellcheck="false">
+    <button id="useTab" class="ghost" title="Use the YouTube video in this tab">This tab</button>
+  </div>
+
+  <button id="go" class="primary">Get transcript ↓</button>
+
+  <div id="status" class="status hidden">
+    <div class="spinner"></div>
+    <span id="statusText">Working…</span>
+  </div>
+  <div id="error" class="error hidden"></div>
+
+  <div id="last" class="last hidden">
+    <div class="last-label">Last saved</div>
+    <div id="lastTitle" class="last-title"></div>
+    <div id="lastMeta" class="last-meta"></div>
+    <div class="last-actions">
+      <button id="copy" class="ghost">Copy text</button>
+      <button id="again" class="ghost">Save again…</button>
+    </div>
+  </div>
+
+  <details id="optsBox">
+    <summary>Options</summary>
+    <label class="check"><input type="checkbox" id="timestamps"> Show timestamps</label>
+    <label class="row">Layout
+      <select id="layout">
+        <option value="paragraphs">Paragraphs (easy to read)</option>
+        <option value="lines">Line by line (like captions)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="includeStats"> Add stats &amp; keywords</label>
+    <label class="check"><input type="checkbox" id="includeDescription"> Add video description</label>
+    <label class="row">Language
+      <input id="lang" type="text" maxlength="5" placeholder="en">
+    </label>
+    <label class="check"><input type="checkbox" id="translate"> Translate if that language isn't available</label>
+    <label class="check"><input type="checkbox" id="saveAs"> Ask where to save each file</label>
+    <p class="hint">Files go to <b>Downloads › YouTube Transcripts</b>. Shortcut: <b>Alt+Shift+Y</b>. You can also right-click any YouTube link.</p>
+  </details>
+
+  <script src="formatter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
